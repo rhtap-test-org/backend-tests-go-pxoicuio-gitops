@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: backend-tests-go-pxoicuio-gitops
+  description: This is GitOps manifest for backend-tests-go-pxoicuio   
+  links:
+    - url: https://www.redhat.com/en/solutions/trusted-software-supply-chain
+      title: Trusted Secure Supply Chain 
+      icon: dashboard
+      type: admin-dashboard
+  annotations:    
+    argocd/app-selector: tssc/gitops=backend-tests-go-pxoicuio
+    backstage.io/kubernetes-id: backend-tests-go-pxoicuio 
+    backstage.io/techdocs-ref: dir:. 
+    github.com/project-slug: rhtap-test-org/backend-tests-go-pxoicuio-gitops
+spec:
+  type: gitops
+  owner: user:guest 
+  lifecycle: experimental
+  dependsOn:
+    - component:backend-tests-go-pxoicuio
